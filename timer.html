@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Countdown Timer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 50px;
+      background: #f0f8ff;
+    }
+    input {
+      width: 60px;
+      font-size: 16px;
+      text-align: center;
+    }
+    button {
+      padding: 8px 12px;
+      margin: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    #timeDisplay {
+      font-size: 48px;
+      margin-top: 20px;
+      color: #007BFF;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Countdown Timer</h1>
+  <input type="number" id="secondsInput" placeholder="Seconds">
+  <div>
+    <button id="startBtn">Start</button>
+    <button id="pauseBtn">Pause</button>
+    <button id="resetBtn">Reset</button>
+  </div>
+  <div id="timeDisplay">00:00</div>
+
+  <script>
+    let timer;
+    let remainingTime = 0;
+    let isPaused = false;
+
+    const input = document.getElementById('secondsInput');
+    const display = document.getElementById('timeDisplay');
+    const startBtn = document.getElementById('startBtn');
+    const pauseBtn = document.getElementById('pauseBtn');
+    const resetBtn = document.getElementById('resetBtn');
+
+    function showTime(seconds) {
+      let minutes = Math.floor(seconds / 60);
+      let secs = seconds % 60;
+      if (minutes < 10) minutes = "0" + minutes;
+      if (secs < 10) secs = "0" + secs;
+      display.textContent = minutes + ":" + secs;
+    }
+
+    startBtn.onclick = function() {
+      if (!isPaused) {
+        const seconds = parseInt(input.value);
+        if (seconds > 0) {
+          remainingTime = seconds;
+        } else {
+          alert("Enter a valid number of seconds");
+          return;
+        }
+      }
+
+      clearInterval(timer);
+      timer = setInterval(function() {
+        if (remainingTime > 0) {
+          remainingTime--;
+          showTime(remainingTime);
+        } else {
+          clearInterval(timer);
+          display.textContent = "Time’s up!";
+          alert("Time’s up!");
+        }
+      }, 1000);
+
+      isPaused = false;
+      pauseBtn.textContent = "Pause";
+    }
+
+    pauseBtn.onclick = function() {
+      if (!isPaused) {
+        clearInterval(timer);
+        isPaused = true;
+        pauseBtn.textContent = "Resume";
+      } else {
+        startBtn.click();
+      }
+    }
+
+    resetBtn.onclick = function() {
+      clearInterval(timer);
+      remainingTime = 0;
+      display.textContent = "00:00";
+      isPaused = false;
+      pauseBtn.textContent = "Pause";
+    }
+  </script>
+
+</body>
+</html>
